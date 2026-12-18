@@ -3,3 +3,4 @@ dist
 coverage
 fixtures
 LICENSE
+src/server/municipalities.json

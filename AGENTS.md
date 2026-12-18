@@ -3,13 +3,13 @@
 pjora-nfse is the open-source NFS-e issuer of PJora: a person uploads the company's A1 certificate, fills in one nota, and
 downloads the DANFSe and the XML. Nothing is stored. One Node service serves the screens and talks to the Sefin Nacional.
 
-| Path          | What it is                                                                             |
-| ------------- | -------------------------------------------------------------------------------------- |
-| `src/engine`  | NFS-e nacional: certificate, DPS XML, XMLDSig signing, Sefin Nacional, DANFSe. No HTTP |
-| `src/server`  | the Hono server: the API routes and the built screens                                  |
-| `src/web`     | the screens: a static landing (no JavaScript) and the issuing flow (React)             |
-| `fixtures`    | test certificates and the official XSD schemas                                         |
-| `docs`        | specs and plans                                                                        |
+| Path         | What it is                                                                             |
+| ------------ | -------------------------------------------------------------------------------------- |
+| `src/engine` | NFS-e nacional: certificate, DPS XML, XMLDSig signing, Sefin Nacional, DANFSe. No HTTP |
+| `src/server` | the Hono server: the API routes and the built screens                                  |
+| `src/web`    | the screens: a static landing (no JavaScript) and the issuing flow (React)             |
+| `fixtures`   | test certificates and the official XSD schemas                                         |
+| `docs`       | specs and plans                                                                        |
 
 ## 1. Fiscal and legal correctness first
 

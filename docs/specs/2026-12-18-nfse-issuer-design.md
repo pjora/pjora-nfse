@@ -12,17 +12,17 @@ accessible, and Lighthouse 100.
 
 ## Legal basis
 
-| Rule                                                                                      | Source                                                                                                      | Period                                  |
-| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| DPS layout, fields and rejection rules                                                    | Anexo I SEFIN/ADN DPS-NFS-e, v1.01 (2026-02-09) for produção and v1.02 (2026-12-10) for produção restrita | from 2026                               |
-| XSD schemas                                                                               | `esquemas-xsd-v1.01-20260209.zip` (produção), `esquemas-xsd-producao-restrita-20261208.zip` (restrita)      | from 2026                               |
-| `nDPS` 1 to 15 digits, unique per município + CNPJ + série + número; no sequence required | Anexo I v1.02, LEIAUTE `nDPS` and RN E0014, E0004                                                           | current                                 |
-| `serie` 1–49999 for "aplicativo próprio" (E0010 rejects other ranges)                     | Anexo I v1.02, LEIAUTE `serie`                                                                              | current                                 |
-| DPS lookup by id to recover after a timeout                                               | Manual Contribuintes Emissor Público API v1.2, §1.4                                                         | current                                 |
-| The issuer prints the DANFSe                                                              | NT SE/CGNFS-e 008 v1.02, item 1                                                                             | from 03/08/2026                         |
-| `pTotTribSN`: approximate total tax percentage of the Simples rate, stated by the issuer  | XSD `TCTribTotal` documentation                                                                             | current                                 |
-| ISS list of services                                                                      | LC 116/2003                                                                                                 | current                                 |
-| Personal data                                                                             | LGPD, Lei 13.709/2018                                                                                       | current                                 |
+| Rule                                                                                      | Source                                                                                                    | Period          |
+| ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------- |
+| DPS layout, fields and rejection rules                                                    | Anexo I SEFIN/ADN DPS-NFS-e, v1.01 (2026-02-09) for produção and v1.02 (2026-12-10) for produção restrita | from 2026       |
+| XSD schemas                                                                               | `esquemas-xsd-v1.01-20260209.zip` (produção), `esquemas-xsd-producao-restrita-20261208.zip` (restrita)    | from 2026       |
+| `nDPS` 1 to 15 digits, unique per município + CNPJ + série + número; no sequence required | Anexo I v1.02, LEIAUTE `nDPS` and RN E0014, E0004                                                         | current         |
+| `serie` 1–49999 for "aplicativo próprio" (E0010 rejects other ranges)                     | Anexo I v1.02, LEIAUTE `serie`                                                                            | current         |
+| DPS lookup by id to recover after a timeout                                               | Manual Contribuintes Emissor Público API v1.2, §1.4                                                       | current         |
+| The issuer prints the DANFSe                                                              | NT SE/CGNFS-e 008 v1.02, item 1                                                                           | from 03/08/2026 |
+| `pTotTribSN`: approximate total tax percentage of the Simples rate, stated by the issuer  | XSD `TCTribTotal` documentation                                                                           | current         |
+| ISS list of services                                                                      | LC 116/2003                                                                                               | current         |
+| Personal data                                                                             | LGPD, Lei 13.709/2018                                                                                     | current         |
 
 ## Goals
 
@@ -97,11 +97,11 @@ fixtures/            test certificates (generated by scripts/), official XSDs
 
 All requests are `multipart/form-data` over HTTPS, body ≤ 128 KB, certificate file ≤ 64 KB.
 
-| Endpoint                   | In                                                 | Out                                                                           |
-| -------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `POST /api/certificado`    | `certificado` (file), `senha`                      | `{ cnpj, razaoSocial, validoAte }` or `422 { motivo }`                        |
-| `POST /api/nfse`           | `certificado`, `senha`, `nota` (JSON), `numeroDps?` | `200 { status: 'emitida', ... }`, `'rejeitada'` with errors, `'sem-resposta'` |
-| `GET /api/municipios/:uf`  | UF                                                 | `[{ codigo, nome }]` from the IBGE list bundled at build                      |
+| Endpoint                  | In                                                  | Out                                                                           |
+| ------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `POST /api/certificado`   | `certificado` (file), `senha`                       | `{ cnpj, razaoSocial, validoAte }` or `422 { motivo }`                        |
+| `POST /api/nfse`          | `certificado`, `senha`, `nota` (JSON), `numeroDps?` | `200 { status: 'emitida', ... }`, `'rejeitada'` with errors, `'sem-resposta'` |
+| `GET /api/municipios/:uf` | UF                                                  | `[{ codigo, nome }]` from the IBGE list bundled at build                      |
 
 The browser keeps the `File` and the password in memory between step 1 and step 2 (never in storage), and drops them
 when the tab closes or the person starts over. The server keeps nothing between requests.
@@ -141,7 +141,7 @@ their subtle backgrounds, ai. Lime only on dark surfaces, once per composition.
 ## Build order
 
 1. Tooling, license, AGENTS.md. 2. Engine port with its tests. 3. `issueNfse`. 4. Server routes. 5. Tokens and
-landing. 6. Issuer steps. 7. PJora dialog. 8. Lighthouse and accessibility pass. 9. README, SECURITY.md, audit, push.
+   landing. 6. Issuer steps. 7. PJora dialog. 8. Lighthouse and accessibility pass. 9. README, SECURITY.md, audit, push.
 
 ## Approaches considered
 

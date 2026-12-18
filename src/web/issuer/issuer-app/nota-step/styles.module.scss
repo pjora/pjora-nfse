@@ -1,0 +1,146 @@
+@use '../../../styles/breakpoints';
+@use '../../../styles/colors';
+@use '../../../styles/radius';
+@use '../../../styles/spacing';
+@use '../../../styles/typography';
+
+.step {
+  display: grid;
+  gap: spacing.get(8);
+  align-items: start;
+
+  @include breakpoints.up('desktop') {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.get(6);
+  min-width: 0;
+}
+
+.title {
+  @include typography.apply('title');
+}
+
+.issuer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing.get(4);
+  padding: spacing.get(4) spacing.get(5);
+  border-radius: radius.get('lg');
+  background: colors.get('fog');
+}
+
+.issuerName {
+  @include typography.apply('body-strong');
+}
+
+.issuerMeta {
+  @include typography.apply('small');
+  color: colors.get('muted');
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: spacing.get(6);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.get(5);
+  width: 100%;
+  margin: 0;
+  padding: spacing.get(6);
+  border: 1px solid colors.get('line');
+  border-radius: radius.get('xl');
+  background: colors.get('white');
+}
+
+.legend {
+  @include typography.apply('heading-1');
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing.get(3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choicesLegend {
+  @include typography.apply('body-strong');
+  float: left;
+  width: 100%;
+  margin-bottom: spacing.get(2);
+  padding: 0;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing.get(2);
+  min-height: 48px;
+  padding: 0 spacing.get(4);
+  border: 1px solid colors.get('mist');
+  border-radius: radius.get('pill');
+  cursor: pointer;
+
+  &:has(input:checked) {
+    border-color: colors.get('ink');
+    background: colors.get('fog');
+  }
+
+  input {
+    accent-color: colors.get('ink');
+  }
+}
+
+.row {
+  display: grid;
+  gap: spacing.get(5);
+
+  @include breakpoints.up('tablet') {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+.problem,
+.unknown {
+  @include typography.apply('small');
+  display: flex;
+  flex-direction: column;
+  gap: spacing.get(2);
+  width: 100%;
+  padding: spacing.get(4);
+  border-radius: radius.get('lg');
+  background: colors.get('danger-subtle');
+  color: colors.get('danger');
+
+  ul {
+    margin: 0;
+    padding-left: spacing.get(5);
+  }
+}
+
+.unknown {
+  align-items: flex-start;
+  background: colors.get('estimate-subtle');
+  color: colors.get('ink');
+}
+
+.problemTitle {
+  @include typography.apply('body-strong');
+}

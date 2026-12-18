@@ -1,0 +1,72 @@
+@use '../../../../styles/colors';
+@use '../../../../styles/elevation';
+@use '../../../../styles/radius';
+@use '../../../../styles/spacing';
+@use '../../../../styles/typography';
+
+.preview {
+  position: sticky;
+  top: spacing.get(6);
+  display: flex;
+  flex-direction: column;
+  gap: spacing.get(5);
+  padding: spacing.get(6);
+  border-radius: radius.get('xl');
+  background: colors.get('white');
+  box-shadow: elevation.get('float');
+}
+
+.kicker {
+  @include typography.apply('label');
+  color: colors.get('muted');
+}
+
+.parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: spacing.get(4);
+  margin: 0;
+
+  dt {
+    @include typography.apply('label');
+    margin-bottom: spacing.get(1);
+    color: colors.get('muted');
+  }
+
+  dd {
+    @include typography.apply('small');
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.mono {
+  @include typography.apply('mono');
+  color: colors.get('muted');
+}
+
+.service {
+  @include typography.apply('small');
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: spacing.get(3);
+  padding-top: spacing.get(4);
+  border-top: 1px dashed colors.get('mist');
+  color: colors.get('muted');
+
+  strong {
+    @include typography.apply('number');
+    color: colors.get('ink');
+  }
+}
+
+.footnote {
+  @include typography.apply('small');
+  color: colors.get('muted');
+}

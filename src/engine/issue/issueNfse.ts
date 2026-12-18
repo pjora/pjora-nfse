@@ -24,7 +24,7 @@ interface NotaRequest {
   description: string
   valueCents: number
   competence?: string
-  /** Set only to retry a DPS the Sefin didn't answer: the same number can never become a second nota. */
+  /** Chosen by the caller before the first attempt, so a retry after a lost answer can never become a second nota. */
   dpsNumber?: number
 }
 

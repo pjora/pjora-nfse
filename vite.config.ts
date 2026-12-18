@@ -14,6 +14,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         landing: `${webRoot}/index.html`,
+        issuer: `${webRoot}/emitir/index.html`,
       },
     },
   },

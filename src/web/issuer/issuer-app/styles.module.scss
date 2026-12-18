@@ -1,0 +1,94 @@
+@use '../../styles/breakpoints';
+@use '../../styles/colors';
+@use '../../styles/radius';
+@use '../../styles/spacing';
+@use '../../styles/typography';
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing.get(4);
+  padding: spacing.get(4) spacing.get(6);
+  background: colors.get('ink');
+  color: colors.get('paper');
+}
+
+.home {
+  @include typography.apply('heading-2');
+  display: inline-flex;
+  align-items: center;
+  gap: spacing.get(2);
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.logo {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: radius.get('sm');
+  background: colors.get('paper');
+  color: colors.get('ink');
+}
+
+.steps {
+  display: flex;
+  gap: spacing.get(4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  @include typography.apply('mono');
+}
+
+.stepItem {
+  color: colors.get('muted-inverse');
+
+  &[aria-current='step'] {
+    color: colors.get('paper');
+  }
+
+  &:not([aria-current='step']) {
+    display: none;
+
+    @include breakpoints.up('tablet') {
+      display: list-item;
+    }
+  }
+}
+
+.stepNumber {
+  color: colors.get('lime');
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: spacing.get(8) spacing.get(4);
+
+  @include breakpoints.up('tablet') {
+    padding: spacing.get(12) spacing.get(6);
+  }
+}
+
+.footer {
+  @include typography.apply('small');
+  padding: spacing.get(6);
+  color: colors.get('muted');
+  text-align: center;
+
+  a {
+    color: colors.get('ink');
+  }
+}

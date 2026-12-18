@@ -23,6 +23,9 @@ $palette: (
   'ai-subtle': #eef0ff,
   'estimate-subtle': #f2f8d9,
   'scrim': rgba(15, 20, 18, 0.64),
+  'grid-on-moss': rgba(198, 244, 50, 0.07),
+  'line-on-moss': rgba(245, 244, 239, 0.24),
+  'hover-on-moss': rgba(245, 244, 239, 0.08),
 );
 
 @function get($name) {

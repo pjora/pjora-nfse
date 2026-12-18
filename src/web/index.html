@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Emissor de NFS-e grátis e aberto · PJora</title>
+    <meta
+      name="description"
+      content="Emita uma NFS-e nacional com o certificado A1 da sua empresa e baixe o DANFSe e o XML. Grátis, de código aberto e sem cadastro: nada fica salvo."
+    />
+    <meta name="theme-color" content="#0f1412" />
+    <meta property="og:title" content="Emissor de NFS-e grátis e aberto" />
+    <meta
+      property="og:description"
+      content="Envie o certificado, preencha a nota, baixe o DANFSe e o XML. Nada fica salvo."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./landing/landing.scss" />
+  </head>
+  <body>
+    <div class="landing">
+      <div class="landing__story">
+        <header class="landing__header">
+          <span class="landing__logo" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="20" height="20">
+              <path
+                d="M46 60H70A20 20 0 0 0 70 20H46V80A24 24 0 0 1 22 104H14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="18"
+              ></path>
+              <rect class="landing__logo-mark" x="78" y="90" width="28" height="22"></rect>
+            </svg>
+          </span>
+          <span class="landing__product">Emissor NFS-e</span>
+          <span class="landing__badge">open source</span>
+        </header>
+
+        <main class="landing__pitch">
+          <p class="landing__kicker">sistema nacional NFS-e · grátis</p>
+          <h1 class="landing__title">
+            Emita sua NFS-e. Baixe. <em>Só isso.</em><span class="landing__cursor" aria-hidden="true"></span>
+          </h1>
+          <p class="landing__lead">
+            Envie o certificado A1, preencha a nota e saia com o DANFSe e o XML na mão. A nota vai direto para a Sefin
+            Nacional, assinada pelo motor de NFS-e da PJora, de código aberto.
+          </p>
+          <div class="landing__actions">
+            <a class="landing__cta" href="/emitir/">
+              Emitir minha nota
+              <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
+                <path
+                  d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+            </a>
+            <p class="landing__promise">
+              <strong>Nada fica salvo.</strong>
+              Sem cadastro. O certificado e a senha são usados uma vez, para assinar, e descartados.
+            </p>
+          </div>
+        </main>
+
+        <footer class="landing__footer">
+          <ol class="landing__steps" aria-label="Como funciona">
+            <li><span>01</span> certificado</li>
+            <li><span>02</span> dados da nota</li>
+            <li><span>03</span> DANFSe e XML</li>
+          </ol>
+          <p>
+            Um projeto aberto da <a href="https://pjora.app">PJora</a>, sua PJ no automático ·
+            <a href="https://github.com/pjora/pjora-nfse">código no GitHub</a>
+          </p>
+        </footer>
+      </div>
+
+      <section class="landing__showcase" aria-label="Como a nota sai">
+        <a class="landing__source" href="https://github.com/pjora/pjora-nfse">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
+            <path
+              d="M5 4 1.5 8 5 12M11 4l3.5 4L11 12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+          Ver o código
+        </a>
+
+        <div class="collage" aria-hidden="true">
+          <div class="collage__certificate">
+            <span class="collage__key">
+              <svg viewBox="0 0 16 16" width="16" height="16">
+                <circle cx="5.5" cy="10.5" r="3" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+                <path
+                  d="m7.6 8.4 6-6M11.5 4.5l1.5 1.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                ></path>
+              </svg>
+            </span>
+            <span class="collage__certificate-text"><b>empresa.pfx</b><span>usado e descartado</span></span>
+          </div>
+
+          <div class="collage__form">
+            <span class="collage__label">Dados da nota</span>
+            <span class="collage__field">Tomador<span>Acme Software LTDA</span></span>
+            <span class="collage__field"
+              >Serviço<span><b>01.01.01</b> Desenv. de sistemas</span></span
+            >
+            <span class="collage__field collage__field--focused">Valor<span>R$ 12.000,00</span></span>
+            <span class="collage__button">Assinar e emitir</span>
+          </div>
+
+          <div class="collage__terminal">
+            <span class="collage__dots"><i></i><i></i><i></i></span>
+            <span>› certificado aberto <b>✓</b></span>
+            <span>› DPS assinada <b>✓</b></span>
+            <span>› Sefin Nacional autorizou <b>✓</b></span>
+            <span class="collage__muted">› certificado descartado</span>
+          </div>
+
+          <div class="collage__xml">
+            <span class="collage__xml-file">nfse-000129.xml</span>
+            <span>&lt;<b>NFSe</b>&gt;</span>
+            <span class="collage__indent-1">&lt;<b>infNFSe</b>&gt;</span>
+            <span class="collage__indent-2">&lt;<b>nNFSe</b>&gt;<em>129</em>&lt;/nNFSe&gt;</span>
+            <span class="collage__indent-2">…</span>
+            <span class="collage__indent-1">&lt;<b>Signature</b>&gt;…</span>
+            <span>&lt;/NFSe&gt;</span>
+          </div>
+
+          <div class="collage__nota">
+            <div class="collage__nota-head">
+              <span class="collage__nota-who">
+                <span class="collage__label">NFS-e · nº 000129</span>
+                <b>Acme Software LTDA</b>
+                <span class="collage__mono">98.765.432/0001-10</span>
+              </span>
+              <svg class="collage__qr" width="52" height="52" viewBox="0 0 7 7">
+                <rect width="7" height="7" class="collage__qr-paper"></rect>
+                <path
+                  class="collage__qr-ink"
+                  d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM4 4h1v1H4zM5 5h1v1H5zM6 4h1v1H6zM4 6h1v1H4zM6 6h1v1H6z"
+                ></path>
+                <path class="collage__qr-paper" d="M1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1z"></path>
+              </svg>
+            </div>
+            <span class="collage__nota-service">Desenvolvimento de software · dez/2026</span>
+            <span class="collage__nota-total"><span>Valor do serviço</span><b>R$ 12.000,00</b></span>
+            <span class="collage__nota-files"
+              ><span class="collage__pill collage__pill--dark">DANFSe</span><span class="collage__pill">XML</span
+              ><span class="collage__badge">autorizada</span></span
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,473 @@
+@use '../styles/breakpoints';
+@use '../styles/colors';
+@use '../styles/elevation';
+@use '../styles/global';
+@use '../styles/motion';
+@use '../styles/radius';
+@use '../styles/spacing';
+@use '../styles/typography';
+
+.landing {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: colors.get('ink');
+  color: colors.get('paper');
+
+  @include breakpoints.up('desktop') {
+    grid-template-columns: 1fr 1fr;
+    height: 100dvh;
+    min-height: 640px;
+  }
+}
+
+.landing__story {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.get(10);
+  padding: spacing.get(6);
+
+  @include breakpoints.up('tablet') {
+    padding: spacing.get(10) spacing.get(12);
+  }
+}
+
+.landing__header {
+  display: flex;
+  align-items: center;
+  gap: spacing.get(2);
+}
+
+.landing__logo {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: radius.get('md');
+  background: colors.get('paper');
+  color: colors.get('ink');
+}
+
+.landing__logo-mark {
+  fill: colors.get('lime');
+}
+
+.landing__product {
+  @include typography.apply('heading-2');
+}
+
+.landing__badge {
+  @include typography.apply('label');
+  padding: spacing.get(1) spacing.get(2);
+  border-radius: radius.get('pill');
+  border: 1px solid colors.get('line-inverse');
+  color: colors.get('muted-inverse');
+}
+
+.landing__pitch {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: spacing.get(6);
+  max-width: 560px;
+}
+
+.landing__kicker {
+  @include typography.apply('label');
+  color: colors.get('lime');
+}
+
+.landing__title {
+  @include typography.apply('display');
+
+  em {
+    font-style: normal;
+    color: colors.get('lime');
+  }
+}
+
+.landing__cursor {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.82em;
+  margin-left: 0.08em;
+  vertical-align: -0.04em;
+  background: colors.get('lime');
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.landing__lead {
+  @include typography.apply('body-large');
+  color: colors.get('muted-inverse');
+}
+
+.landing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: spacing.get(6);
+}
+
+.landing__cta {
+  @include typography.apply('body-strong');
+  display: inline-flex;
+  align-items: center;
+  gap: spacing.get(2);
+  min-height: 52px;
+  padding: 0 spacing.get(6);
+  border-radius: radius.get('pill');
+  background: colors.get('lime');
+  color: colors.get('ink');
+  text-decoration: none;
+  transition: transform motion.duration('fast') motion.$easing;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.landing__promise {
+  @include typography.apply('small');
+  max-width: 280px;
+  color: colors.get('muted-inverse');
+
+  strong {
+    display: block;
+    color: colors.get('paper');
+  }
+}
+
+.landing__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: spacing.get(4);
+  @include typography.apply('small');
+  color: colors.get('muted-inverse');
+
+  a {
+    color: colors.get('paper');
+  }
+}
+
+.landing__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing.get(2) spacing.get(5);
+  white-space: nowrap;
+  padding: 0;
+  list-style: none;
+  @include typography.apply('mono');
+
+  span {
+    color: colors.get('lime');
+  }
+}
+
+.landing__showcase {
+  position: relative;
+  display: none;
+  place-items: center;
+  min-height: 560px;
+  padding: spacing.get(16) spacing.get(6) spacing.get(10);
+  overflow: hidden;
+  background-color: colors.get('moss');
+  background-image:
+    linear-gradient(colors.get('grid-on-moss') 1px, transparent 1px),
+    linear-gradient(90deg, colors.get('grid-on-moss') 1px, transparent 1px);
+  background-size: 32px 32px;
+
+  @include breakpoints.up('tablet') {
+    display: grid;
+  }
+
+  @include breakpoints.up('desktop') {
+    min-height: 0;
+  }
+}
+
+.landing__source {
+  @include typography.apply('small');
+  position: absolute;
+  top: spacing.get(6);
+  right: spacing.get(6);
+  display: inline-flex;
+  align-items: center;
+  gap: spacing.get(2);
+  min-height: 40px;
+  padding: 0 spacing.get(4);
+  border-radius: radius.get('pill');
+  border: 1px solid colors.get('line-on-moss');
+  color: colors.get('paper');
+  text-decoration: none;
+
+  &:hover {
+    background: colors.get('hover-on-moss');
+  }
+}
+
+.collage {
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 52 / 50;
+  @include typography.apply('small');
+  color: colors.get('ink');
+}
+
+%collage-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: spacing.get(2);
+  border-radius: radius.get('xl');
+  background: colors.get('white');
+  box-shadow: elevation.get('float');
+}
+
+.collage__label {
+  @include typography.apply('label');
+  font-size: 10px;
+  color: colors.get('muted');
+}
+
+.collage__mono {
+  @include typography.apply('mono');
+  font-size: 11px;
+  color: colors.get('muted');
+}
+
+.collage__certificate {
+  @extend %collage-card;
+  top: 0;
+  left: 2%;
+  flex-direction: row;
+  align-items: center;
+  padding: spacing.get(3) spacing.get(4);
+  transform: rotate(-3deg);
+}
+
+.collage__key {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: radius.get('sm');
+  background: colors.get('ink');
+  color: colors.get('lime');
+}
+
+.collage__certificate-text {
+  display: flex;
+  flex-direction: column;
+
+  span {
+    color: colors.get('muted');
+    font-size: 11px;
+  }
+}
+
+.collage__form {
+  @extend %collage-card;
+  top: 15%;
+  left: 0;
+  width: 52%;
+  padding: spacing.get(4);
+}
+
+.collage__field {
+  display: flex;
+  flex-direction: column;
+  padding: spacing.get(2) spacing.get(3);
+  border-radius: radius.get('sm');
+  border: 1px solid colors.get('line');
+  font-size: 10px;
+  color: colors.get('muted');
+
+  span {
+    @include typography.apply('small');
+    color: colors.get('ink');
+  }
+}
+
+.collage__field--focused {
+  box-shadow: elevation.get('focus');
+}
+
+.collage__button {
+  @include typography.apply('small');
+  padding: spacing.get(2);
+  border-radius: radius.get('pill');
+  background: colors.get('ink');
+  color: colors.get('paper');
+  text-align: center;
+  font-weight: 600;
+}
+
+.collage__terminal {
+  @extend %collage-card;
+  top: 2%;
+  right: 0;
+  min-width: 44%;
+  padding: spacing.get(3) spacing.get(4);
+  background: colors.get('ink');
+  color: colors.get('paper');
+  @include typography.apply('mono');
+  font-size: 11px;
+  white-space: nowrap;
+  transform: rotate(2deg);
+
+  b {
+    color: colors.get('lime');
+    font-weight: 500;
+  }
+}
+
+.collage__dots {
+  display: flex;
+  gap: spacing.get(1);
+
+  i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: colors.get('ink-2');
+  }
+}
+
+.collage__muted {
+  color: colors.get('muted-inverse');
+}
+
+.collage__xml {
+  @extend %collage-card;
+  bottom: 2%;
+  left: 6%;
+  width: 40%;
+  gap: spacing.get(1);
+  padding: spacing.get(3) spacing.get(4);
+  background: colors.get('fog');
+  @include typography.apply('mono');
+  font-size: 11px;
+  transform: rotate(-2deg);
+
+  b {
+    color: colors.get('success');
+    font-weight: 500;
+  }
+
+  em {
+    font-style: normal;
+    color: colors.get('ai');
+  }
+}
+
+.collage__xml-file {
+  color: colors.get('muted');
+}
+
+.collage__indent-1 {
+  padding-left: spacing.get(3);
+}
+
+.collage__indent-2 {
+  padding-left: spacing.get(6);
+}
+
+.collage__nota {
+  @extend %collage-card;
+  right: 2%;
+  bottom: 10%;
+  width: 54%;
+  gap: spacing.get(3);
+  padding: spacing.get(5);
+  box-shadow: elevation.get('dialog');
+}
+
+.collage__nota-head {
+  display: flex;
+  justify-content: space-between;
+  gap: spacing.get(3);
+}
+
+.collage__nota-who {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.get(1);
+
+  b {
+    @include typography.apply('heading-2');
+  }
+}
+
+.collage__qr {
+  flex: none;
+  shape-rendering: crispEdges;
+}
+
+.collage__qr-paper {
+  fill: colors.get('white');
+}
+
+.collage__qr-ink {
+  fill: colors.get('ink');
+}
+
+.collage__nota-service {
+  color: colors.get('muted');
+}
+
+.collage__nota-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: spacing.get(3);
+  border-top: 1px dashed colors.get('mist');
+  color: colors.get('muted');
+
+  b {
+    @include typography.apply('number');
+    color: colors.get('ink');
+    white-space: nowrap;
+  }
+}
+
+.collage__nota-files {
+  display: flex;
+  align-items: center;
+  gap: spacing.get(2);
+}
+
+.collage__pill {
+  @include typography.apply('label');
+  font-size: 10px;
+  padding: spacing.get(1) spacing.get(3);
+  border-radius: radius.get('pill');
+  border: 1px solid colors.get('line');
+}
+
+.collage__pill--dark {
+  border-color: colors.get('ink');
+  background: colors.get('ink');
+  color: colors.get('paper');
+}
+
+.collage__badge {
+  @include typography.apply('label');
+  margin-left: auto;
+  font-size: 10px;
+  padding: spacing.get(1) spacing.get(2);
+  border-radius: radius.get('pill');
+  background: colors.get('success-subtle');
+  color: colors.get('success');
+}

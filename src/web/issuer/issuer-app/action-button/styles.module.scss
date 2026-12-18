@@ -1,0 +1,45 @@
+@use '../../../styles/colors';
+@use '../../../styles/motion';
+@use '../../../styles/radius';
+@use '../../../styles/spacing';
+@use '../../../styles/typography';
+
+.button {
+  @include typography.apply('body-strong');
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: spacing.get(2);
+  min-height: 48px;
+  padding: 0 spacing.get(6);
+  border: 1px solid transparent;
+  border-radius: radius.get('pill');
+  cursor: pointer;
+  transition:
+    transform motion.duration('fast') motion.$easing,
+    background-color motion.duration('fast') motion.$easing;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.64;
+  }
+}
+
+.primary {
+  background: colors.get('ink');
+  color: colors.get('paper');
+}
+
+.secondary {
+  border-color: colors.get('mist');
+  background: colors.get('white');
+  color: colors.get('ink');
+
+  &:hover:not(:disabled) {
+    border-color: colors.get('muted');
+  }
+}

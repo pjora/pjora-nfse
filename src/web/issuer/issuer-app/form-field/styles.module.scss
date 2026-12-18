@@ -1,0 +1,66 @@
+@use '../../../styles/colors';
+@use '../../../styles/elevation';
+@use '../../../styles/motion';
+@use '../../../styles/radius';
+@use '../../../styles/spacing';
+@use '../../../styles/typography';
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.get(2);
+
+  input,
+  select,
+  textarea {
+    @include typography.apply('body');
+    width: 100%;
+    min-height: 48px;
+    padding: spacing.get(3) spacing.get(4);
+    border: 1px solid colors.get('mist');
+    border-radius: radius.get('md');
+    background: colors.get('white');
+    transition: border-color motion.duration('fast') motion.$easing;
+
+    &:hover {
+      border-color: colors.get('muted');
+    }
+
+    &:focus-visible {
+      border-color: colors.get('focus');
+      box-shadow: elevation.get('focus');
+    }
+
+    &[aria-invalid] {
+      border-color: colors.get('danger');
+    }
+
+    &:disabled {
+      background: colors.get('fog');
+      color: colors.get('muted');
+    }
+  }
+
+  textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+}
+
+.label {
+  @include typography.apply('body-strong');
+}
+
+.hint {
+  @include typography.apply('small');
+  color: colors.get('muted');
+
+  a {
+    color: colors.get('ink');
+  }
+}
+
+.error {
+  @include typography.apply('small');
+  color: colors.get('danger');
+}

@@ -12,7 +12,7 @@ Spec: `docs/specs/2026-12-18-nfse-issuer-design.md`. One commit per step; `pnpm 
 8. DANFSe renderer + test.
 9. `issueNfse` (issued, rejected, no answer, recovery, E0014) + tests.
 10. Request schemas (`zod`), CNPJ/CPF check digits + tests.
-11. Server: app, security headers, body limit, rate limit, `/api/certificado`, `/api/nfse`, `/api/municipios/:uf` + tests.
+11. Server: app, security headers, body limit, rate limit, `/api/certificate`, `/api/nfse`, `/api/municipalities/:state` + tests.
 12. IBGE municípios file and its script.
 13. Style tokens.
 14. Landing (static) + fonts.

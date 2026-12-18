@@ -1,0 +1,76 @@
+@use '../../../styles/colors';
+@use '../../../styles/radius';
+@use '../../../styles/spacing';
+@use '../../../styles/typography';
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: spacing.get(6);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.badge {
+  @include typography.apply('label');
+  padding: spacing.get(1) spacing.get(3);
+  border-radius: radius.get('pill');
+  background: colors.get('success-subtle');
+  color: colors.get('success');
+}
+
+.title {
+  @include typography.apply('title');
+}
+
+.lead {
+  @include typography.apply('body-large');
+  color: colors.get('muted');
+}
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing.get(3);
+}
+
+.notice {
+  @include typography.apply('small');
+  padding: spacing.get(3) spacing.get(4);
+  border-radius: radius.get('md');
+  background: colors.get('estimate-subtle');
+}
+
+.key {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.get(3);
+  width: 100%;
+  padding: spacing.get(5);
+  border: 1px solid colors.get('line');
+  border-radius: radius.get('xl');
+  background: colors.get('white');
+}
+
+.keyLabel {
+  @include typography.apply('label');
+  color: colors.get('muted');
+}
+
+.keyValue {
+  @include typography.apply('mono');
+  overflow-wrap: anywhere;
+}
+
+.keyActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: spacing.get(4);
+}
+
+.lookup {
+  @include typography.apply('body-strong');
+  color: colors.get('ink');
+}

@@ -1,0 +1,51 @@
+@use '../../../styles/colors';
+@use '../../../styles/radius';
+@use '../../../styles/spacing';
+@use '../../../styles/typography';
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.get(6);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.title {
+  @include typography.apply('title');
+}
+
+.lead {
+  @include typography.apply('body-large');
+  color: colors.get('muted');
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.get(5);
+  padding: spacing.get(6);
+  border-radius: radius.get('xl');
+  background: colors.get('white');
+  border: 1px solid colors.get('line');
+}
+
+.refusal {
+  @include typography.apply('small');
+  padding: spacing.get(3) spacing.get(4);
+  border-radius: radius.get('md');
+  background: colors.get('danger-subtle');
+  color: colors.get('danger');
+}
+
+.promise {
+  @include typography.apply('small');
+  padding: spacing.get(4);
+  border-radius: radius.get('lg');
+  background: colors.get('success-subtle');
+  color: colors.get('ink-2');
+
+  strong {
+    color: colors.get('success');
+  }
+}

@@ -50,8 +50,9 @@ build has to go against the spec, stop, ask, and update the spec.
 
 ## 5. Styling
 
-- Styles are **SCSS modules** (`*.module.scss`) using the tokens in `src/web/styles` (`colors.get('ink')`,
-  `spacing.get(4)`, `typography.apply('body')`).
+- React components style themselves with **SCSS modules** (`*.module.scss`); the static landing, which ships no
+  JavaScript, has one page stylesheet. Both use the tokens in `src/web/styles` (`colors.get('ink')`, `spacing.get(4)`,
+  `typography.apply('body')`).
 - **Never write a raw color value in a component.** Use a token. Never invent a token: if one is missing, ask.
 - Semantic HTML first: `button` for actions, `a` for navigation, `label` for every field, `fieldset` and `legend` for
   groups, landmarks on every page. Every state is reachable by keyboard and announced to screen readers.

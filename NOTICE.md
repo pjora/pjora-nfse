@@ -28,3 +28,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 The official XSD schemas in `fixtures/schemas` are published by the Receita Federal at
 https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica.
+
+The list of municípios in `src/server/municipalities.json` comes from the IBGE localidades API
+(https://servicodados.ibge.gov.br/api/docs/localidades), public data of the Instituto Brasileiro de Geografia e
+Estatística.
+
+The fonts Figtree (Copyright 2022 The Figtree Project Authors) and Geist Mono (Copyright 2024 The Geist Project Authors)
+are licensed under the SIL Open Font License 1.1; their licenses are next to them in `src/web/public/fonts`.

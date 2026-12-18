@@ -1,0 +1,85 @@
+@use 'token';
+
+$sans: ('Figtree', system-ui, sans-serif);
+$mono: ('Geist Mono', ui-monospace, monospace);
+
+$scale: (
+  'display': (
+    'font-family': $sans,
+    'font-size': clamp(40px, 5.4vw, 72px),
+    'font-weight': 600,
+    'line-height': 1.02,
+    'letter-spacing': -0.045em,
+  ),
+  'title': (
+    'font-family': $sans,
+    'font-size': 30px,
+    'font-weight': 600,
+    'line-height': 1.15,
+    'letter-spacing': -0.02em,
+  ),
+  'heading-1': (
+    'font-family': $sans,
+    'font-size': 22px,
+    'font-weight': 600,
+    'line-height': 1.2,
+    'letter-spacing': -0.015em,
+  ),
+  'heading-2': (
+    'font-family': $sans,
+    'font-size': 15px,
+    'font-weight': 600,
+    'line-height': 1.3,
+  ),
+  'body-large': (
+    'font-family': $sans,
+    'font-size': 17px,
+    'font-weight': 400,
+    'line-height': 1.55,
+  ),
+  'body': (
+    'font-family': $sans,
+    'font-size': 15px,
+    'font-weight': 400,
+    'line-height': 1.5,
+  ),
+  'body-strong': (
+    'font-family': $sans,
+    'font-size': 15px,
+    'font-weight': 600,
+    'line-height': 1.5,
+  ),
+  'small': (
+    'font-family': $sans,
+    'font-size': 13px,
+    'font-weight': 400,
+    'line-height': 1.45,
+  ),
+  'label': (
+    'font-family': $mono,
+    'font-size': 12px,
+    'font-weight': 500,
+    'line-height': 1.3,
+    'letter-spacing': 0.08em,
+    'text-transform': uppercase,
+  ),
+  'mono': (
+    'font-family': $mono,
+    'font-size': 13px,
+    'font-weight': 400,
+    'line-height': 1.5,
+  ),
+  'number': (
+    'font-family': $mono,
+    'font-size': 20px,
+    'font-weight': 500,
+    'line-height': 1.2,
+    'letter-spacing': -0.01em,
+  ),
+);
+
+@mixin apply($name) {
+  @each $property, $value in token.find($scale, $name, 'typography') {
+    #{$property}: $value;
+  }
+}

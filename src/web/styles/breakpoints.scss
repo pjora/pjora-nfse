@@ -1,0 +1,12 @@
+@use 'token';
+
+$scale: (
+  'tablet': 768px,
+  'desktop': 1024px,
+);
+
+@mixin up($name) {
+  @media (min-width: token.find($scale, $name, 'breakpoint')) {
+    @content;
+  }
+}

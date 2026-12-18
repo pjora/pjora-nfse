@@ -1,0 +1,9 @@
+@use 'sass:map';
+
+@function find($tokens, $name, $group) {
+  @if not map.has-key($tokens, $name) {
+    @error 'Unknown #{$group} token "#{$name}". Available: #{map.keys($tokens)}.';
+  }
+
+  @return map.get($tokens, $name);
+}

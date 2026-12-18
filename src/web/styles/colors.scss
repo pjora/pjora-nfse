@@ -1,0 +1,30 @@
+@use 'token';
+
+$palette: (
+  'ink': #0f1412,
+  'ink-2': #26302c,
+  'moss': #1e3d2f,
+  'lime': #c6f432,
+  'paper': #f5f4ef,
+  'canvas': #e9ebe5,
+  'white': #ffffff,
+  'line': #e3e7e0,
+  'mist': #dce1d9,
+  'fog': #eef0ea,
+  'line-inverse': #2c3833,
+  'muted': #5a6660,
+  'muted-inverse': #a9b3ad,
+  'success': #0b6b34,
+  'success-subtle': #e6f6ec,
+  'danger': #8f2e0b,
+  'danger-subtle': #ffe9e0,
+  'focus': #12a150,
+  'ai': #3b3f9e,
+  'ai-subtle': #eef0ff,
+  'estimate-subtle': #f2f8d9,
+  'scrim': rgba(15, 20, 18, 0.64),
+);
+
+@function get($name) {
+  @return token.find($palette, $name, 'color');
+}

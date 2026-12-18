@@ -1,0 +1,158 @@
+@use '../../../styles/breakpoints';
+@use '../../../styles/colors';
+@use '../../../styles/elevation';
+@use '../../../styles/motion';
+@use '../../../styles/radius';
+@use '../../../styles/spacing';
+@use '../../../styles/typography';
+
+.dialog {
+  width: min(100% - #{spacing.get(8)}, 760px);
+  max-height: calc(100dvh - #{spacing.get(8)});
+  padding: spacing.get(6);
+  border: 0;
+  border-radius: radius.get('3xl');
+  background: colors.get('ink');
+  color: colors.get('paper');
+  box-shadow: elevation.get('dialog');
+  overflow-y: auto;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    gap: spacing.get(5);
+    animation: rise motion.duration('slow') motion.$easing;
+  }
+
+  &::backdrop {
+    background: colors.get('scrim');
+  }
+
+  @include breakpoints.up('tablet') {
+    padding: spacing.get(10);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(spacing.get(4));
+  }
+}
+
+.kicker {
+  @include typography.apply('label');
+  color: colors.get('lime');
+}
+
+.title {
+  @include typography.apply('title');
+}
+
+.lead {
+  @include typography.apply('body-large');
+  color: colors.get('muted-inverse');
+}
+
+.lia {
+  display: flex;
+  gap: spacing.get(4);
+  padding: spacing.get(5);
+  border: 1px solid colors.get('line-inverse');
+  border-radius: radius.get('xl');
+  background: colors.get('ink-2');
+
+  strong {
+    color: colors.get('paper');
+  }
+
+  p {
+    color: colors.get('muted-inverse');
+  }
+}
+
+.liaMark {
+  @include typography.apply('label');
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: radius.get('lg');
+  background: colors.get('ai-subtle');
+  color: colors.get('ai');
+}
+
+.monthTitle {
+  @include typography.apply('label');
+  color: colors.get('muted-inverse');
+}
+
+.month {
+  display: grid;
+  gap: spacing.get(3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include breakpoints.up('tablet') {
+    grid-template-columns: repeat(6, 1fr);
+
+    .monthItem {
+      grid-column: span 2;
+    }
+
+    .monthItem:nth-child(n + 4) {
+      grid-column: span 3;
+    }
+  }
+}
+
+.monthItem {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.get(1);
+  padding: spacing.get(4);
+  border-radius: radius.get('lg');
+  background: colors.get('paper');
+  color: colors.get('ink');
+  @include typography.apply('small');
+
+  strong {
+    @include typography.apply('heading-2');
+  }
+
+  span {
+    color: colors.get('muted');
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: spacing.get(4);
+}
+
+.cta {
+  @include typography.apply('body-strong');
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 spacing.get(6);
+  border-radius: radius.get('pill');
+  background: colors.get('lime');
+  color: colors.get('ink');
+  text-decoration: none;
+}
+
+.dismiss {
+  @include typography.apply('body');
+  min-height: 48px;
+  padding: 0 spacing.get(2);
+  border: 0;
+  background: none;
+  color: colors.get('muted-inverse');
+  text-decoration: underline;
+  cursor: pointer;
+}
